@@ -1,0 +1,192 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+  margin: 0;
+  padding: 20px;
+}
+
+.invoice-container {
+  background: #fff;
+  padding: 25px;
+  max-width: 900px;
+  margin: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.box {
+  width: 48%;
+  min-width: 300px;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+    overflow-x: auto;
+
+}
+
+table th, table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+
+table th {
+  background: #e9ecef;
+}
+
+.add-item, .btn {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-item:hover, .btn:hover {
+  background: #0056b3;
+}
+
+.btn-danger {
+  background: #dc3545;
+}
+
+.btn-danger:hover {
+  background: #b02a37;
+}
+
+.btn-print {
+  background: #28a745;
+}
+
+.btn-print:hover {
+  background: #1e7e34;
+}
+
+.total-section {
+  text-align: right;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+
+@media print {
+  .add-item,
+  .buttons {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .invoice-container {
+    box-shadow: none;
+    border: none;
+  }
+
+  #notes {
+    border: none;
+    background: transparent;
+    resize: none;
+    outline: none;
+    width: 100%;
+    min-height: 40px;
+    white-space: pre-wrap; /* Keeps line breaks */
+    font-size: 14px;
+    color: #000;
+  }
+
+  label[for="notes"] {
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .invoice-container {
+    padding: 15px;
+  }
+
+  .section {
+    flex-direction: column;
+  }
+
+  .box {
+    width: 100%;
+    min-width: unset;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  table th,
+  table td {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .buttons .btn,
+  .add-item {
+    width: 100%;
+  }
+
+  .total-section {
+    text-align: left;
+    margin-top: 10px;
+  }
+}
